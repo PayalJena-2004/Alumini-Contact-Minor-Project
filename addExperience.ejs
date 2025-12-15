@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Experience - <%= company.companyName %></title>
+  <style>
+    body { font-family: Arial; background: #f4f6f8; padding: 20px; }
+    .container { max-width: 700px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    h1 { text-align: center; margin-bottom: 20px; }
+    label { font-weight: bold; display: block; margin-top: 12px; }
+    input, textarea, select { width: 100%; padding: 8px; margin-top: 6px; border-radius: 6px; border: 1px solid #ccc; }
+    textarea { resize: vertical; min-height: 80px; }
+    button { margin-top: 15px; padding: 10px; width: 100%; background: #007bff; color: #fff; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .back { text-align: center; margin-top: 15px; }
+    .back a { color: #007bff; text-decoration: none; }
+    .login-message { text-align: center; margin-bottom: 15px; color: #555; }
+    .login-message a { color: #007bff; text-decoration: none; }
+    .login-message a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Add Experience</h1>
+    <p style="text-align:center;"><strong>Company:</strong> <%= company.companyName %></p>
+
+    <% if (!user) { %>
+      <div class="login-message">
+        <a href="/login?redirect=/companies/<%= company._id %>/experience/new">
+          <button>Add Your Experience</button>
+        </a>
+      </div>
+    <% } else { %>
+      <form action="/companies/<%= company._id %>/experience" method="POST">
+        <label>Batch Year</label>
+        <input type="number" name="batchYear" required>
+        <label>Role</label>
+        <input type="text" name="role" placeholder="SDE / Analyst / Intern" required>
+        <label>Rounds Description</label>
+        <textarea name="roundsDescription" required></textarea>
+        <label>Questions Asked</label>
+        <textarea name="questionsAsked" required></textarea>
+        <label>Tips for Juniors (optional)</label>
+        <textarea name="tips"></textarea>
+        <label>Difficulty Level</label>
+        <select name="difficultyLevel">
+          <option value="Easy">Easy</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+        <button type="submit">Submit Experience</button>
+      </form>
+    <% } %>
+
+    <div class="back">
+      <a href="/companies/<%= company._id %>">← Back to Company Details</a>
+    </div>
+  </div>
+</body>
+</html>

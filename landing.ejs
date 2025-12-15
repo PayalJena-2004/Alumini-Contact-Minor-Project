@@ -1,0 +1,285 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Landing Page</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            width: 500px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        a.button {
+            display: inline-block;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        a.button:hover {
+            background: #5a67d8;
+        }
+
+        .logout-btn {
+            margin-top: 20px;
+            background: #e74c3c;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Welcome 🎉</h2>
+    <p>You are logged in as:</p>
+    <strong><%= user.email %></strong>
+
+    <div class="button-group">
+       
+        <a href="/resources" class="button">Resources</a>
+
+      
+        <a href="/companies" class="button">Explore Companies & Experiences</a>
+        <a href="/mock-test" class="button">Take Mock Aptitude Test</a>
+
+        <a href="/profile" class="button">My Profile</a>
+    </div>
+
+    <a href="/logout" class="button logout-btn">Logout</a>
+</div>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Landing Page</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+            background: url('https://lh3.googleusercontent.com/gps-cs-s/AG0ilSwSooItUfhkf-wEpfkcNg2QWgeV29xnYDGO8GY7wrWJcwbYtBy5WMxeHQrWXe1e0gYtwfvaF15EWEGGGpWo7vSxzJtfO-QgwEB6E247xq1H4PHgrDk7dOaIg0D-rS7Ltw6BrvRzzw=s1360-w1360-h1020-rw') no-repeat center center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Blur overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(5px);
+            background: rgba(0,0,0,0.3);
+            z-index: 0;
+        }
+
+        /* Header for date and time */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; /* right side */
+            font-size: 1.2rem;
+            font-weight: bold;
+            z-index: 2;
+            padding-right: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Sidebar container with reduced height and rounded corners */
+        .sidebar {
+            position: fixed;
+            top: 50px;
+            left: 20px;
+            height: 80vh; /* slightly smaller than full screen */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 25px 15px;
+            border-radius: 25px; /* rounded corners */
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            z-index: 1;
+            min-width: 220px;
+            color: #fff;
+            overflow-y: auto; /* allow scroll if buttons exceed */
+        }
+
+        /* Sidebar title */
+        .sidebar-title {
+            font-weight: bold;
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Buttons inside sidebar */
+        a.button {
+            display: block;
+            width: 100%;
+            padding: 12px 10px;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            font-weight: bold;
+            font-size: 0.95rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(3px);
+        }
+
+        a.button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+        }
+
+        .logout-btn {
+            background: rgba(231, 76, 60, 0.8);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Flash message */
+        .flash-message {
+            position: fixed;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e0f7fa;
+            color: #00796b;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeOut 4s forwards;
+            z-index: 2;
+        }
+
+        @keyframes fadeOut {
+            0%, 70% { opacity: 1; }
+            100% { opacity: 0; display: none; }
+        }
+
+        /* Scrolling text at bottom */
+        .scrolling-text {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            z-index: 1;
+            border-top: 2px solid #fff;
+            background: rgba(0,0,0,0.4);
+            padding: 10px 0;
+        }
+
+        .scrolling-text span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scrollText 15s linear infinite;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        @keyframes scrollText {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header" id="dateTime"></div>
+
+<!-- Flash Message -->
+<div class="flash-message">
+    Successfully Logged In!
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-title">IGIT Sarang</div>
+    <a href="/resources" class="button">Resources</a>
+    <a href="/companies" class="button">Explore Companies</a>
+    <a href="/mock-test" class="button">Mock Aptitude Test</a>
+    <a href="/profile" class="button">My Profile</a>
+    <a href="/logout" class="button logout-btn">Logout</a>
+</div>
+
+<!-- Bottom scrolling text -->
+<div class="scrolling-text">
+    <span>Indira Gandhi Institute of Technology Sarang</span>
+</div>
+
+<script>
+    // Function to update date and time
+    function updateDateTime() {
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const dateStr = now.toLocaleDateString(undefined, options);
+        const timeStr = now.toLocaleTimeString();
+        document.getElementById('dateTime').textContent = `${dateStr} — ${timeStr}`;
+    }
+
+    setInterval(updateDateTime, 1000);
+    updateDateTime(); // Initial call
+</script>
+
+</body>
+</html>

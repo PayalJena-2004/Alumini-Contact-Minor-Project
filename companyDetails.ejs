@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= company.companyName %> Details</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      color: #333;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 800px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    h1, h3 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 8px;
+    }
+
+    ul {
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 8px 14px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    textarea, input, select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .experience-box {
+      border: 1px solid #ddd;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      background: #fafafa;
+    }
+
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .login-message {
+      margin: 10px 0;
+      color: #555;
+    }
+
+    .login-message a {
+      color: #007bff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <!-- Company Info -->
+    <img src="<%= company.companyImage %>" alt="<%= company.companyName %>">
+
+    <h1><%= company.companyName %></h1>
+
+    <p><strong>Short Description:</strong> <%= company.shortDescription %></p>
+    <p><strong>Full Description:</strong> <%= company.fullDescription %></p>
+
+    <p><strong>Branches Allowed:</strong> <%= company.eligibility.branchAllowed.join(", ") %></p>
+    <p><strong>Minimum CGPA:</strong> <%= company.eligibility.minCGPA %></p>
+    <p><strong>Total Rounds:</strong> <%= company.totalRounds %></p>
+
+    <!-- Selection Rounds -->
+    <h3>Selection Rounds</h3>
+    <ul>
+      <% company.rounds.forEach(round => { %>
+        <li>
+          <strong>Round <%= round.roundNumber %> - <%= round.roundName %>:</strong>
+          <%= round.description %>
+        </li>
+      <% }) %>
+    </ul>
+
+    <!-- Alumni POC -->
+    <h3>Alumni POC</h3>
+    <p>Name: <%= company.alumniPOC.name %></p>
+    <p>Designation: <%= company.alumniPOC.designation %></p>
+    <p>Email: <a href="mailto:<%= company.alumniPOC.email %>"><%= company.alumniPOC.email %></a></p>
+    <p>LinkedIn: <a href="<%= company.alumniPOC.linkedin %>" target="_blank">Profile</a></p>
+    <p>Batch: <%= company.alumniPOC.batch %></p>
+
+    <p><strong>Visit Year:</strong> <%= company.visitYear %></p>
+
+    <hr>
+
+    <!-- Experience Toggle -->
+    <button onclick="toggleExperience()">See Experiences</button>
+
+    <!-- Experience Section -->
+    <div id="experienceSection" style="display:none; margin-top:20px;">
+
+      <h3>Student Experiences</h3>
+
+      <% if (experiences.length === 0) { %>
+        <p>No experiences shared yet.</p>
+      <% } %>
+
+      <% experiences.forEach(exp => { %>
+        <div class="experience-box">
+          <p><strong>Role:</strong> <%= exp.role %></p>
+          <p><strong>Batch:</strong> <%= exp.batchYear %></p>
+          <p><strong>Difficulty:</strong> <%= exp.difficultyLevel %></p>
+          <p><strong>Rounds Description:</strong> <%= exp.roundsDescription %></p>
+          <p><strong>Questions Asked:</strong> <%= exp.questionsAsked %></p>
+
+          <% if (exp.tips) { %>
+            <p><strong>Tips:</strong> <%= exp.tips %></p>
+          <% } %>
+
+          <small>Shared by: <%= exp.student.email %></small>
+        </div>
+      <% }) %>
+
+      <!-- Add Experience -->
+      <% if (user) { %>
+        <h3>Add Your Experience</h3>
+        <form action="/companies/<%= company._id %>/experience" method="POST">
+          <input type="number" name="batchYear" placeholder="Batch Year" required>
+          <input type="text" name="role" placeholder="Role (e.g. SDE Intern)" required>
+          <textarea name="roundsDescription" placeholder="Describe all rounds" required></textarea>
+          <textarea name="questionsAsked" placeholder="Questions asked in interview" required></textarea>
+          <textarea name="tips" placeholder="Tips for juniors (optional)"></textarea>
+          <select name="difficultyLevel">
+            <option value="Easy">Easy</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+          <button type="submit">Submit Experience</button>
+        </form>
+      <% } else { %>
+        <div class="login-message">
+          <a href="/login?redirect=/companies/<%= company._id %>/experience/new">
+            Login to add your experience
+          </a>
+        </div>
+      <% } %>
+
+    </div>
+
+    <p style="margin-top:20px;">
+      <a href="/companies">← Back to Listings</a>
+    </p>
+
+  </div>
+
+  <script>
+    function toggleExperience() {
+      const section = document.getElementById("experienceSection");
+      section.style.display = section.style.display === "none" ? "block" : "none";
+    }
+
+    // Optional: auto-open experience section if coming from login redirect
+    if (window.location.hash === "#experience") {
+      toggleExperience();
+    }
+  </script>
+
+</body>
+</html>
+
